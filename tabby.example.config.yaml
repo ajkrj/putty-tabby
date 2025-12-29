@@ -1,0 +1,91 @@
+# Example Tabby Configuration File
+# This shows the expected format after conversion from PuTTY
+# See README.md for usage instructions
+
+version: 7
+profiles:
+  # Example: SSH with public key authentication
+  - type: ssh
+    name: Production Server
+    icon: fas fa-server
+    options:
+      host: 192.168.1.100
+      user: admin
+      algorithms: {}
+      input: {}
+      privateKeys:
+        - >-
+          file://C:/Users/YourUsername/.ssh/id_rsa.ppk
+      auth: publicKey
+      forwardedPorts: []
+    weight: -1
+    id: ssh:custom:Production-Server:00000000-0000-0000-0000-000000000001
+
+  # Example: SSH with password authentication
+  - type: ssh
+    name: Development Server
+    icon: fas fa-desktop
+    options:
+      host: dev.example.com
+      user: developer
+      algorithms: {}
+      input: {}
+      auth: password
+    weight: -1
+    id: ssh:custom:Development-Server:00000000-0000-0000-0000-000000000002
+
+  # Example: SSH with port forwarding
+  - type: ssh
+    name: Database Server
+    icon: fas fa-database
+    options:
+      host: 10.0.0.50
+      port: 2222
+      user: dbadmin
+      algorithms: {}
+      input: {}
+      privateKeys:
+        - >-
+          file://C:/Users/YourUsername/.ssh/db_server_key.ppk
+      auth: publicKey
+      forwardedPorts:
+        - type: Local
+          host: 127.0.0.1
+          port: 3306
+          targetAddress: 127.0.0.1
+          targetPort: 3306
+          description: MySQL
+        - type: Local
+          host: 127.0.0.1
+          port: 5432
+          targetAddress: 127.0.0.1
+          targetPort: 5432
+          description: PostgreSQL
+    weight: -1
+    id: ssh:custom:Database-Server:00000000-0000-0000-0000-000000000003
+
+groups: []
+configSync:
+  parts: {}
+hotkeys:
+  toggle-window:
+    - Ctrl-Space
+  copy:
+    - Ctrl-Shift-C
+  paste:
+    - Ctrl-Shift-V
+    - Shift-Insert
+  new-tab:
+    - Ctrl-Shift-T
+  close-tab:
+    - Ctrl-Shift-W
+terminal:
+  colorScheme:
+    name: Tabby Default
+    foreground: '#cacaca'
+    background: '#171717'
+    cursor: '#bbbbbb'
+ssh:
+  knownHosts: []
+enableAnalytics: false
+enableWelcomeTab: false

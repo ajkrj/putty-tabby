@@ -1,0 +1,23 @@
+# Generated YAML files
+*.yaml
+*.yml
+
+# Except example files
+!tabby.example.config.yaml
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# PowerShell
+*.ps1xml
